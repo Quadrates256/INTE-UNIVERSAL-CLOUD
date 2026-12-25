@@ -1,0 +1,10 @@
+{
+  "module": "ODIR",
+  "parent": "INTE Universal Hub",
+  "environment": "sandbox",
+  "permissions": "least-privilege",
+  "wallet_mode": "read-only",
+  "transactions": "disabled",
+  "mainnet_deployment": "locked",
+  "reboot": "guidance-only-until-privileged-integration"
+}
