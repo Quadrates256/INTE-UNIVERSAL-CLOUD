@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTE MECCA BANK Console · OBSOFTWARE™</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neonCyan: '#00f2fe',
+                        neonPurple: '#9d4edd',
+                        neonGold: '#ffaa00',
+                        neonPink: '#ff007f',
+                        spaceDark: '#080a14',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #05070f;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(157, 78, 221, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(255, 170, 0, 0.05) 0%, transparent 60%);
+            background-attachment: fixed;
+            color: #e2e8f0;
+        }
+        .glass-panel {
+            background: rgba(13, 19, 38, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-panel-glow {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.15);
+        }
+        .neon-text-cyan { text-shadow: 0 0 10px rgba(0, 242, 254, 0.7); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-btn.active {
+            background: rgba(0, 242, 254, 0.15);
+            border-color: #00f2fe;
+            color: #00f2fe;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-slate-800/80 px-4 lg:px-8 py-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-neonCyan via-neonPurple to-neonGold p-[2px]">
+                    <div class="w-full h-full bg-spaceDark rounded-[14px] flex items-center justify-center">
+                        <i class="fa-solid fa-robot text-neonCyan text-xl"></i>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-neonCyan via-purple-300 to-neonPurple">
+                        INTE MECCA BANK
+                    </h1>
+                    <p class="text-xs text-slate-400 font-mono">Console · Powered by OBSOFTWARE™</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3 text-xs">
+                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> SAFE MODE
+                </span>
+                <span class="text-slate-500 font-mono hidden sm:inline">Dec 25, 2026</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="max-w-7xl mx-auto px-4 lg:px-8 py-8">
+
+        <!-- Disclaimer Banner -->
+        <div class="mb-8 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-sm text-amber-200/90">
+            <strong class="text-amber-300">Prototype / Designation Console Only.</strong>
+            This is a local browser interface for design and blueprint work. It is <strong>not</strong> a bank, custodian, exchange, wallet, payment processor, payroll system, or investment product. No real funds, balances, payouts, tax forms, or live connections to PayPal, Zelle, banks, or blockchains exist here. All financial figures shown are scenario / projection data only.
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 mb-8">
+            <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn active px-4 py-2 rounded-xl text-sm font-semibold glass-panel border border-slate-700 hover:border-neonCyan/50 transition-all">
+                <i class="fa-solid fa-gauge-high mr-2"></i>Overview
+            </button>
+            <button onclick="switchTab('platforms')" id="tab-platforms" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold glass-panel border border-slate-700 hover:border-neonCyan/50 transition-all">
+                <i class="fa-solid fa-layer-group mr-2"></i>Platforms
+            </button>
+            <button onclick="switchTab('banking')" id="tab-banking" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold glass-panel border border-slate-700 hover:border-neonCyan/50 transition-all">
+                <i class="fa-solid fa-building-columns mr-2"></i>Banking Rails
+            </button>
+            <button onclick="switchTab('wallet')" id="tab-wallet" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold glass-panel border border-slate-700 hover:border-neonCyan/50 transition-all">
+                <i class="fa-solid fa-wallet mr-2"></i>Wallet & Node
+            </button>
+            <button onclick="switchTab('hub')" id="tab-hub" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold glass-panel border border-slate-700 hover:border-neonCyan/50 transition-all">
+                <i class="fa-solid fa-satellite-dish mr-2"></i>INTE Universal Hub
+            </button>
+            <button onclick="switchTab('meta')" id="tab-meta" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold glass-panel border border-slate-700 hover:border-neonCyan/50 transition-all">
+                <i class="fa-solid fa-brain mr-2"></i>Meta Muse
+            </button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <div class="glass-panel-glow rounded-2xl p-5">
+                    <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Mission Status</p>
+                    <p class="text-2xl font-bold text-neonCyan neon-text-cyan">ACTIVE</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-5">
+                    <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Safe Mode</p>
+                    <p class="text-2xl font-bold text-emerald-400">ENGAGED</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-5">
+                    <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Spaces</p>
+                    <p class="text-2xl font-bold text-neonPurple">FULL</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-5">
+                    <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Owner</p>
+                    <p class="text-lg font-bold text-white">Octavious Blackmon</p>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6">
+                <h2 class="text-lg font-bold mb-4 text-neonCyan">Console Map</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-700">
+                        <p class="font-semibold text-white mb-1">Overview</p>
+                        <p class="text-slate-400">Mission status, space count, safe mode</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-700">
+                        <p class="font-semibold text-white mb-1">Platforms</p>
+                        <p class="text-slate-400">Google Play · Apple · PlayStation · Roku · Web/ICP</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-700">
+                        <p class="font-semibold text-white mb-1">Banking Rails</p>
+                        <p class="text-slate-400">MECCA-BANK designation maps, statement parser blueprints</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-700">
+                        <p class="font-semibold text-white mb-1">Wallet & Node</p>
+                        <p class="text-slate-400">INTE-WALLET / HiCoin / ICPL lane blueprints</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-700">
+                        <p class="font-semibold text-white mb-1">INTE Universal Hub</p>
+                        <p class="text-slate-400">Sandbox ledger prototype (local only)</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-700">
+                        <p class="font-semibold text-white mb-1">Meta Muse</p>
+                        <p class="text-slate-400">Plug Intelligence + designation placeholders</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Platforms Tab -->
+        <div id="platforms" class="tab-content">
+            <div class="glass-panel rounded-2xl p-6">
+                <h2 class="text-lg font-bold mb-6 text-neonCyan">Platform Launch Blueprints</h2>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 rounded-xl bg-slate-900/60 border border-slate-700">
+                        <div class="flex items-center space-x-4">
+                            <i class="fa-brands fa-google-play text-2xl text-green-400"></i>
+                            <div>
+                                <p class="font-semibold">Google Play</p>
+                                <p class="text-xs text-slate-400">Android wrapper + packaging notes</p>
+                            </div>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-slate-700 text-slate-300">Blueprint Ready</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 rounded-xl bg-slate-900/60 border border-slate-700">
+                        <div class="flex items-center space-x-4">
+                            <i class="fa-brands fa-apple text-2xl text-slate-200"></i>
+                            <div>
+                                <p class="font-semibold">Apple</p>
+                                <p class="text-xs text-slate-400">iOS / App Store packaging notes</p>
+                            </div>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-slate-700 text-slate-300">Blueprint Ready</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 rounded-xl bg-slate-900/60 border border-slate-700">
+                        <div class="flex items-center space-x-4">
+                            <i class="fa-brands fa-playstation text-2xl text-blue-400"></i>
+                            <div>
+                                <p class="font-semibold">PlayStation</p>
+                                <p class="text-xs text-slate-400">Console skin + controller mapping</p>
+                            </div>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-slate-700 text-slate-300">Blueprint Ready</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 rounded-xl bg-slate-900/60 border border-slate-700">
+                        <div class="flex items-center space-x-4">
+                            <i class="fa-solid fa-tv text-2xl text-purple-400"></i>
+                            <div>
+                                <p class="font-semibold">Roku</p>
+                                <p class="text-xs text-slate-400">TV channel / streaming skin</p>
+                            </div>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-slate-700 text-slate-300">Blueprint Ready</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 rounded-xl bg-slate-900/60 border border-neonCyan/40">
+                        <div class="flex items-center space-x-4">
+                            <i class="fa-solid fa-globe text-2xl text-neonCyan"></i>
+                            <div>
+                                <p class="font-semibold">Web / ICP</p>
+                                <p class="text-xs text-slate-400">Primary target · Canister-ready patterns</p>
+                            </div>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-neonCyan/20 text-neonCyan border border-neonCyan/40">PRIMARY</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Banking Rails Tab -->
+        <div id="banking" class="tab-content">
+            <div class="glass-panel rounded-2xl p-6">
+                <h2 class="text-lg font-bold mb-2 text-neonCyan">MECCA-BANK Rails</h2>
+                <p class="text-sm text-slate-400 mb-6">Designation maps and blueprint layer only. No live banking connections.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div class="p-5 rounded-xl bg-slate-900/50 border border-slate-700">
+                        <i class="fa-solid fa-map text-neonPurple mb-3"></i>
+                        <h3 class="font-semibold mb-1">Designation Maps</h3>
+                        <p class="text-xs text-slate-400">Internal clearing ledger structure for RAHELIONYXX.INC / OBSOFTWARE</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-slate-900/50 border border-slate-700">
+                        <i class="fa-solid fa-file-invoice text-neonGold mb-3"></i>
+                        <h3 class="font-semibold mb-1">Statement Parser</h3>
+                        <p class="text-xs text-slate-400">Blueprint for ingest patterns (bring-your-own-keys model)</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-slate-900/50 border border-slate-700">
+                        <i class="fa-brands fa-paypal text-blue-400 mb-3"></i>
+                        <h3 class="font-semibold mb-1">External Processors</h3>
+                        <p class="text-xs text-slate-400">PayPal lane architecture notes — keys supplied by owner only</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-slate-900/50 border border-slate-700">
+                        <i class="fa-solid fa-lock text-emerald-400 mb-3"></i>
+                        <h3 class="font-semibold mb-1">Security Vault Module</h3>
+                        <p class="text-xs text-slate-400">Layout and hardening patterns for future production use</p>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-sm text-red-200">
+                    <strong>Important:</strong> This tab contains architectural blueprints only. No real accounts, no real clearing, no real fees, and no connection to any bank or payment network exist in this console.
+                </div>
+            </div>
+        </div>
+
+        <!-- Wallet & Node Tab -->
+        <div id="wallet" class="tab-content">
+            <div class="glass-panel rounded-2xl p-6">
+                <h2 class="text-lg font-bold mb-2 text-neonCyan">INTE-WALLET / Node Lanes</h2>
+                <p class="text-sm text-slate-400 mb-6">Blueprint interface for wallet and node patterns. No private keys stored. No live chain connections.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div class="p-5 rounded-xl bg-slate-900/50 border border-slate-700 text-center">
+                        <i class="fa-solid fa-wallet text-3xl text-neonCyan mb-3"></i>
+                        <h3 class="font-semibold">INTE-WALLET</h3>
+                        <p class="text-xs text-slate-400 mt-1">Primary wallet lane blueprint</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-slate-900/50 border border-slate-700 text-center">
+                        <i class="fa-solid fa-coins text-3xl text-neonGold mb-3"></i>
+                        <h3 class="font-semibold">HiCoin</h3>
+                        <p class="text-xs text-slate-400 mt-1">Designation lane</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-slate-900/50 border border-slate-700 text-center">
+                        <i class="fa-solid fa-network-wired text-3xl text-neonPurple mb-3"></i>
+                        <h3 class="font-semibold">ICPL / Node</h3>
+                        <p class="text-xs text-slate-400 mt-1">Internet Computer protocol patterns</p>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-700 font-mono text-xs text-slate-400">
+                    Supported asset labels (names only): ICP · ckBTC · BTC · ETH · SOL · DOGE · XRP · BNB · USDC · USDT · and others listed in register.<br>
+                    No balances, no keys, no transactions are live in this interface.
+                </div>
+            </div>
+        </div>
+
+        <!-- Hub Tab -->
+        <div id="hub" class="tab-content">
+            <div class="glass-panel rounded-2xl p-6">
+                <h2 class="text-lg font-bold mb-2 text-neonCyan">INTE Universal Hub</h2>
+                <p class="text-sm text-slate-400 mb-6">Sandbox ledger prototype — browser local storage only.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-5 rounded-xl bg-slate-900/50 border border-slate-700">
+                        <h3 class="font-semibold mb-3 flex items-center">
+                            <i class="fa-solid fa-flask text-neonPurple mr-2"></i>
+                            Message Clarity Lab
+                        </h3>
+                        <p class="text-sm text-slate-400 mb-4">Workspace for testing clarity of public-facing information. Ratings and optional feedback stored locally in the browser.</p>
+                        <button class="w-full py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-sm font-medium transition-all" onclick="alert('Open Message Clarity Lab prototype in a separate local file when ready.')">
+                            Open Prototype (Local)
+                        </button>
+                    </div>
+                    <div class="p-5 rounded-xl bg-slate-900/50 border border-slate-700">
+                        <h3 class="font-semibold mb-3 flex items-center">
+                            <i class="fa-solid fa-book text-neonCyan mr-2"></i>
+                            Sandbox Ledger
+                        </h3>
+                        <p class="text-sm text-slate-400 mb-4">Local-only ledger for exploring transfers between fictional sandbox accounts. Resettable demo state.</p>
+                        <button class="w-full py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-sm font-medium transition-all" onclick="alert('Open Sandbox Ledger prototype in a separate local file when ready.')">
+                            Open Prototype (Local)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-sm text-amber-200">
+                    Both prototypes are static HTML/JS. State lives only in the browser’s local storage. Nothing is sent to any server. Do not enter sensitive or real financial information.
+                </div>
+            </div>
+        </div>
+
+        <!-- Meta Muse Tab -->
+        <div id="meta" class="tab-content">
+            <div class="glass-panel rounded-2xl p-6">
+                <h2 class="text-lg font-bold mb-2 text-neonCyan">Meta Muse · Plug Intelligence</h2>
+                <p class="text-sm text-slate-400 mb-6">Designation and extension placeholders only.</p>
+
+                <div class="space-y-4">
+                    <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-700">
+                        <p class="font-semibold text-white">Meta Muse Lane</p>
+                        <p class="text-xs text-slate-400 mt-1">Token designation placeholders · No real tokens minted or held here</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-700">
+                        <p class="font-semibold text-white">Plug Intelligence Wallet</p>
+                        <p class="text-xs text-slate-400 mt-1">Encoder lane blueprint · Balances empty by design</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-700">
+                        <p class="font-semibold text-white">Extensions</p>
+                        <p class="text-xs text-slate-400 mt-1">Browser · Screensaver · Beta · Galactic theme — designation only</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 mt-12 py-6 px-4">
+        <div class="max-w-7xl mx-auto text-center text-xs text-slate-500 space-y-2">
+            <p class="font-semibold text-slate-400">Powered by OBSOFTWARE™</p>
+            <p>𝒪𝒸𝓉𝒶𝓋𝒾𝑜𝓊𝓈 𝐵𝓁𝒶𝒸𝓀𝓂𝑜𝓃 · Independent Owner & Chief Architect</p>
+            <p>© All Rights Reserved · OBSOFTWARE@COPYRIGHT.ITC</p>
+            <p class="pt-2 text-slate-600">This console is a design and prototype interface. It performs no real financial, banking, payroll, or tax functions.</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
